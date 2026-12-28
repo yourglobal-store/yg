@@ -75,10 +75,11 @@ Commands:
   show        print the blueprint a directory describes, as JSON
   asset       upload an image and print the reference a block uses
   kits        the store kits a new store can start from, and their questions
-  store       make a store from a kit
+  store       make a store from a kit or from a blueprint directory
   domain      put a store on a domain and see what DNS it needs
   purchasing  low stock and purchase orders; drafts orders but never sends one
   app         run an app's pipeline on this machine, or write its typed client
+  project     tables, an API and code of your own: run it here, deploy it
   version     print yg's version
 
 A first run:
@@ -97,4 +98,4 @@ Run "yg help <command>" for a command's flags and examples.
 
 Questions or problems: [yourglobal.store/contact](https://yourglobal.store/contact).
 
-yg 0.1.0. See [LICENSE](LICENSE) for the terms.
+yg 0.2.0. See [LICENSE](LICENSE) for the terms.
