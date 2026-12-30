@@ -98,4 +98,4 @@ Run "yg help <command>" for a command's flags and examples.
 
 Questions or problems: [yourglobal.store/contact](https://yourglobal.store/contact).
 
-yg 0.3.0. See [LICENSE](LICENSE) for the terms.
+yg 0.4.0. See [LICENSE](LICENSE) for the terms.
