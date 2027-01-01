@@ -77,6 +77,7 @@ Commands:
   kits        the store kits a new store can start from, and their questions
   store       make a store from a kit or from a blueprint directory
   domain      put a store on a domain and see what DNS it needs
+  sender      who a store's mail is from, and whether its own mail comes from there
   purchasing  low stock and purchase orders; drafts orders but never sends one
   app         run an app's pipeline on this machine, or write its typed client
   project     tables, an API and code of your own: run it here, deploy it
@@ -98,4 +99,4 @@ Run "yg help <command>" for a command's flags and examples.
 
 Questions or problems: [yourglobal.store/contact](https://yourglobal.store/contact).
 
-yg 0.7.0. See [LICENSE](LICENSE) for the terms.
+yg 0.8.0. See [LICENSE](LICENSE) for the terms.
