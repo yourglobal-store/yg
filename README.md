@@ -30,6 +30,13 @@ Or download the archive for your platform from [Releases](https://github.com/you
 (`.zip`). On macOS the binaries are not notarized yet: a copy downloaded with a browser needs
 `xattr -d com.apple.quarantine yg` before it runs. The install script does not.
 
+For hardened private networks, DMZs, and OT environments, each release also publishes a minimal standalone
+outbound tunnel daemon (`yg-connector_<os>_<arch>`) containing only the `yg-tunnel/1` connector client:
+
+```sh
+curl -fsSL https://github.com/yourglobal-store/yg/releases/latest/download/install.sh | YG_BIN=yg-connector sh
+```
+
 ## Verify a download
 
 `SHA256SUMS` lists every file of a release, and `SHA256SUMS.sig` is its ML-DSA-65 signature, made with the key
@@ -99,4 +106,4 @@ Run "yg help <command>" for a command's flags and examples.
 
 Questions or problems: [yourglobal.store/contact](https://yourglobal.store/contact).
 
-yg 0.8.0. See [LICENSE](LICENSE) for the terms.
+yg 0.9.0. See [LICENSE](LICENSE) for the terms.

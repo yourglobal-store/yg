@@ -3,12 +3,18 @@
 #
 #   curl -fsSL https://github.com/yourglobal-store/yg/releases/latest/download/install.sh | sh
 #
-# YG_VERSION=0.1.0 installs that version instead of the latest; YG_INSTALL_DIR sets where yg goes
-# (default ~/.local/bin). The download is checked against the release's SHA256SUMS before it is installed.
+# YG_VERSION=0.1.0 installs that version instead of the latest; YG_INSTALL_DIR sets where the binary goes
+# (default ~/.local/bin); YG_BIN=yg-connector installs the standalone minimal outbound tunnel daemon instead of yg.
+# The download is checked against the release's SHA256SUMS before it is installed.
 set -eu
 
 repo="yourglobal-store/yg"
 dir="${YG_INSTALL_DIR:-$HOME/.local/bin}"
+bin="${YG_BIN:-yg}"
+case "$bin" in
+  yg | yg-connector) ;;
+  *) echo "install.sh: YG_BIN must be yg or yg-connector, not '$bin'" >&2; exit 1 ;;
+esac
 
 case "$(uname -s)" in
   Linux) os=linux ;;
@@ -26,7 +32,7 @@ if [ -n "${YG_VERSION:-}" ]; then
 else
   base="https://github.com/$repo/releases/latest/download"
 fi
-asset="yg_${os}_${arch}.tar.gz"
+asset="${bin}_${os}_${arch}.tar.gz"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -44,12 +50,12 @@ if [ -z "$want" ] || [ "$want" != "$got" ]; then
   exit 1
 fi
 
-tar -xzf "$tmp/$asset" -C "$tmp" yg
+tar -xzf "$tmp/$asset" -C "$tmp" "$bin"
 mkdir -p "$dir"
-mv "$tmp/yg" "$dir/yg"
-chmod 755 "$dir/yg"
-"$dir/yg" version
+mv "$tmp/$bin" "$dir/$bin"
+chmod 755 "$dir/$bin"
+"$dir/$bin" version
 case ":$PATH:" in
   *":$dir:"*) ;;
-  *) echo "Add $dir to your PATH to run yg from anywhere." ;;
+  *) echo "Add $dir to your PATH to run $bin from anywhere." ;;
 esac
